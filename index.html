@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Green Chemistry and Sustainability</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--bg:#F3F8F2;--fg:#10261D;--mut:#4B6256;--card:rgba(255,255,255,.72);--line:rgba(16,38,29,.13);--acc:#1F8A5B;--acc2:#D98E3B;--on:#fff;--bad:#C0452F;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07140F;--fg:#E8F3EC;--mut:#9DB8A8;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.13);--acc:#5EE3A1;--acc2:#F5B861;--on:#06140E;--bad:#FF8A72}}
+:root[data-theme="dark"]{--bg:#07140F;--fg:#E8F3EC;--mut:#9DB8A8;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.13);--acc:#5EE3A1;--acc2:#F5B861;--on:#06140E;--bad:#FF8A72}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(2.6rem,9vw,5.6rem)}h2{font-size:clamp(1.9rem,5.5vw,3rem)}h3{font-size:1.3rem}
+p{margin:0 0 1em}button{font:inherit;color:inherit;cursor:pointer}
+#glow{position:fixed;width:420px;height:420px;margin:-210px;border-radius:50%;background:radial-gradient(circle,var(--acc),transparent 65%);opacity:.12;pointer-events:none;left:var(--mx,50%);top:var(--my,30%);z-index:0}
+#bar{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:4px;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));z-index:30}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;display:flex;gap:4px;align-items:center;padding:10px 14px;overflow-x:auto;white-space:nowrap;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav b{font-family:Fraunces,serif;color:var(--acc);margin-right:8px}
+nav a{color:var(--fg);text-decoration:none;padding:6px 11px;border-radius:99px;font-size:.88rem;opacity:.85}nav a:hover{background:var(--line)}
+#th{margin-left:auto;background:none;border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+section{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:84px 20px}
+.k{letter-spacing:.22em;text-transform:uppercase;font-size:.75rem;color:var(--acc);font-weight:600;margin-bottom:10px}
+.lead{max-width:640px;color:var(--mut)}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;max-width:none;overflow:hidden}
+.hero>*:not(canvas):not(.blob){position:relative;max-width:1000px;width:100%;margin-left:auto;margin-right:auto}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.blob{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(70px);opacity:.35;animation:drift 18s ease-in-out infinite alternate}
+.b1{background:var(--acc);left:-15vmax;top:-20vmax}.b2{background:var(--acc2);right:-20vmax;bottom:-25vmax;animation-delay:-6s;opacity:.22}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+.w{display:inline-block;opacity:0;transform:translateY(60%) rotate(4deg);animation:wd .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*70ms + .2s)}
+@keyframes wd{to{opacity:1;transform:none}}
+.btn{background:var(--acc);color:var(--on);border:0;border-radius:99px;padding:12px 22px;font-weight:600;text-decoration:none;display:inline-block;transition:.25s;box-shadow:0 8px 24px -8px var(--acc)}
+.btn:hover{transform:translateY(-3px) scale(1.03)}.btn.o{background:none;color:var(--fg);border:2px solid var(--acc);box-shadow:none}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;backdrop-filter:blur(10px)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s}.rv.l{transform:translateX(-50px)}.rv.r{transform:translateX(50px)}.rv.z{transform:scale(.9)}.rv.in{opacity:1;transform:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:40px}
+.stat{text-align:center}.stat b{display:block;font:700 2.8rem Fraunces,serif;color:var(--acc2)}.stat span{font-size:.85rem;color:var(--mut)}
+.tl{position:relative;margin-top:30px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:3px;background:linear-gradient(var(--acc),var(--acc2));transform:scaleY(0);transform-origin:top;transition:transform 1.8s}
+.tl.in::before{transform:scaleY(1)}
+.ti{position:relative;margin-bottom:22px}.ti::before{content:"";position:absolute;left:-34px;top:6px;width:19px;height:19px;border-radius:50%;background:var(--bg);border:4px solid var(--acc)}
+.ti b{font:700 1.4rem Fraunces,serif;color:var(--acc2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:12px;perspective:900px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:2px;transition:transform .35s,background .25s,box-shadow .35s;transform-style:preserve-3d}
+.tile:hover{transform:rotateX(8deg) rotateY(-8deg) translateY(-4px);box-shadow:0 18px 30px -14px var(--acc)}
+.tile.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.tile small{opacity:.7}.tile b{font:700 1.9rem Fraunces,serif;color:var(--acc2)}.tile.on b{color:var(--on)}.tile span{font-size:.85rem;line-height:1.2}
+#det{margin-top:16px;border-left:6px solid var(--acc2);animation:pop .4s}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.ex{background:var(--line);border-radius:12px;padding:10px 14px;font-size:.95rem}
+label{display:block;font-size:.85rem;color:var(--mut);margin:10px 0 4px}
+input,select{width:100%;font:inherit;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.big{font:700 3.4rem Fraunces,serif;color:var(--acc);line-height:1}
+.stage{position:relative;width:300px;max-width:100%;height:210px;margin:12px auto;border:1px dashed var(--line);border-radius:16px}
+.stage i{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--acc2);transition:left .9s cubic-bezier(.6,0,.2,1),top .9s cubic-bezier(.6,0,.2,1),background .5s;transition-delay:var(--d)}
+.stage i.g{background:var(--acc)}.stage i.x{background:var(--mut);opacity:.6}
+.stage em{position:absolute;font:normal .7rem Inter;color:var(--mut)}
+.meter{height:16px;border-radius:99px;background:var(--line);overflow:hidden}.meter div{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));width:0;transition:width .6s}
+.chips,.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{background:none;border:1px solid var(--acc);border-radius:99px;padding:7px 14px;transition:.2s}.chip:hover,.chip.on{background:var(--acc);color:var(--on)}
+.track{height:34px;border-radius:99px;background:var(--line);margin:6px 0 16px;overflow:hidden}.bar{height:100%;border-radius:99px;transform-origin:left;animation:grow 1.4s both;display:flex;align-items:center;padding-left:14px;font-weight:600;color:var(--on)}
+@keyframes grow{from{transform:scaleX(0)}}
+.chain{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.chain span{background:var(--acc);color:var(--on);padding:8px 14px;border-radius:99px;animation:pop .6s both;animation-delay:calc(var(--i)*.35s)}.chain em{font-style:normal;animation:pop .6s both;animation-delay:calc(var(--i)*.35s)}
+.num{font:700 2.3rem Fraunces,serif;color:var(--acc2)}
+.pulse{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 var(--acc);animation:pl 2s infinite}@keyframes pl{to{box-shadow:0 0 0 22px transparent}}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:11px 16px;margin:8px 0;transition:.2s}.opt:hover{border-color:var(--acc)}
+.opt.ok{background:var(--acc);color:var(--on)}.opt.no{border-color:var(--bad);animation:sh .4s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pg{height:6px;background:var(--line);border-radius:9px;margin-bottom:14px}.pg div{height:100%;background:var(--acc);border-radius:9px;transition:width .4s}
+footer{position:relative;z-index:1;text-align:center;color:var(--mut);padding:30px 20px 60px;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.w{opacity:1;transform:none}}
+details{border-bottom:1px solid var(--line);padding:12px 0}details:last-child{border:0}summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}summary::after{content:"+";color:var(--acc);font-size:1.3rem;transition:transform .3s}details[open] summary::after{transform:rotate(45deg)}details p{margin:8px 0 0;color:var(--mut);animation:pop .4s}#cmp li{padding:10px 0;border-bottom:1px solid var(--line);animation:pop .5s both;animation-delay:calc(var(--i)*.12s)}#cmp li:last-child{border:0}#cmp b{color:var(--acc2)}
+</style></head><body>
+<div id="glow"></div><div id="bar"></div>
+<nav><b>⚗ Green Chemistry</b><a href="#why">Why</a><a href="#principles">Principles</a><a href="#tools">Lab</a><a href="#cases">Cases</a><a href="#game">Game</a><a href="#quiz">Quiz</a><a href="#glossary">Glossary</a><a href="#act">Act</a><button id="th" aria-label="Toggle theme">◐</button></nav>
+
+<section class="hero" id="top"><div class="blob b1"></div><div class="blob b2"></div><canvas id="cv" aria-hidden="true"></canvas>
+<p class="k">Applied Chemistry · MMCOE Pune</p>
+<h1 id="h1">Chemistry that doesn’t leave a mess behind.</h1>
+<p class="lead">Green chemistry designs hazardous substances and waste out of products and processes before they exist. Play with the ideas below: tap, slide, sort and see how real industry changed.</p>
+<p><a class="btn" href="#principles">Explore the 12 principles</a> <a class="btn o" href="#tools">Open the lab</a></p></section>
+
+<section id="why"><p class="k">Why it matters</p><h2>Prevent waste instead of cleaning it up</h2>
+<p class="lead">Treating waste after it forms costs money, energy and safety. Green chemistry asks a different question at the very start: can the waste and the hazard be designed out?</p>
+<div class="row"><div class="card rv l"><h3>🧑‍🔬 Safer for people</h3><p>Fewer toxic reagents and solvents mean safer workplaces, safer products and fewer accidents.</p></div><div class="card rv z"><h3>🌍 Kinder to the planet</h3><p>Less waste, lower energy use and renewable raw materials cut pollution and carbon emissions.</p></div><div class="card rv r"><h3>🏭 Better for industry</h3><p>Higher efficiency and less waste to dispose of lowers costs, so green methods often win on money too.</p></div></div>
+<div class="stats"><div class="stat"><b data-to="12">0</b><span>principles</span></div><div class="stat"><b data-to="1998">0</b><span>year they were set out</span></div><div class="stat"><b data-to="77" data-s="%">0</b><span>ibuprofen atom economy, BHC route</span></div><div class="stat"><b data-to="3">0</b><span>steps instead of 6</span></div></div>
+<h3 style="margin-top:50px">How the idea grew</h3>
+<div class="tl rv"><div class="ti"><b>1962</b><p>Rachel Carson’s Silent Spring raises public alarm about chemical pollution.</p></div><div class="ti"><b>1990</b><p>The US Pollution Prevention Act makes preventing waste at the source the first choice.</p></div><div class="ti"><b>1998</b><p>Paul Anastas and John Warner publish the 12 Principles of Green Chemistry.</p></div><div class="ti"><b>2015</b><p>The UN adopts the Sustainable Development Goals, several of which green chemistry supports.</p></div></div></section>
+
+<section id="compare"><p class="k">A change of mindset</p><h2>Traditional chemistry vs green chemistry</h2><p class="lead">Switch between the two approaches and watch what changes at every stage.</p><div class="tabs"><button class="chip on" data-c="0">Traditional</button><button class="chip" data-c="1">Green</button></div><div class="card"><ul id="cmp" style="list-style:none;padding:0;margin:0"></ul></div></section>
+<section id="principles"><p class="k">12 principles</p><h2>The periodic table of green chemistry</h2><p class="lead">Each tile has a number, a symbol and a name, like an element. Tap one for a plain-words explanation and an example.</p>
+<div class="grid" id="grid"></div><div class="card" id="det" aria-live="polite"></div></section>
+
+<section id="tools"><p class="k">The lab</p><h2>Measure how green a reaction is</h2><p class="lead">Chemists use two simple numbers. Atom economy shows how much of what goes in ends up in the product. E-factor counts kilograms of waste for every kilogram of product.</p>
+<div class="row">
+<div class="card"><h3>Atom economy</h3><p style="color:var(--mut);font-size:.9rem">(molar mass of desired product ÷ total molar mass of reactants) × 100</p>
+<select id="pre"><option value="0">Ethene + H₂ → ethane</option><option value="1">Ethanol + acetic acid → ethyl acetate + water</option><option value="2">My own reaction</option></select>
+<label>Desired product (g/mol)</label><input id="ap" type="number" min="0" step="any"><label>All reactants added together (g/mol)</label><input id="ar" type="number" min="0" step="any">
+<div class="stage" id="st"><em style="left:4px;bottom:-18px">reactants</em></div><div class="big" id="ae">100%</div><p style="color:var(--mut);font-size:.85rem;margin:8px 0">Each dot is 5% of the reactant mass. Green dots reach the product, grey dots become waste.</p><button class="btn o" id="rp">Replay reaction</button></div>
+<div class="card"><h3>E-factor</h3><p style="color:var(--mut);font-size:.9rem">kg of waste ÷ kg of product. Lower is greener.</p>
+<div class="chips"><button class="chip" data-w="2">Bulk process</button><button class="chip" data-w="20">Fine chemical</button><button class="chip" data-w="60">Pharma-style</button></div><small style="color:var(--mut)">Illustrative values; real processes vary widely.</small>
+<label>Waste (kg)</label><input id="ew" type="number" min="0" step="any" value="5"><label>Product (kg)</label><input id="ep" type="number" min="0.001" step="any" value="1">
+<div class="big" id="ef" style="margin:14px 0 8px">5</div><div class="meter"><div id="em"></div></div><p id="ev" style="color:var(--mut);font-size:.9rem;margin-top:10px"></p></div></div></section>
+
+<section id="cases"><p class="k">Case studies</p><h2>Real chemistry, cleaner industry</h2>
+<div class="tabs"><button class="chip on" data-t="0">Ibuprofen</button><button class="chip" data-t="1">Supercritical CO₂</button><button class="chip" data-t="2">Plastic from plants</button></div>
+<div class="card" id="tp"></div>
+<div class="card rv" style="margin-top:16px"><b class="k">Did you know?</b><p id="fact" style="margin:8px 0 12px"></p><button class="btn o" id="nf">Show another fact</button></div></section>
+
+<section id="game"><p class="k">Game</p><h2>Green or not green?</h2><p class="lead">Decide whether each solvent is a greener choice, then read why.</p>
+<div class="card"><div class="pg"><div id="gp"></div></div><h3 id="gq"></h3><p id="gs" style="color:var(--mut)"></p><button class="btn" data-a="1">Greener choice</button> <button class="btn o" data-a="0">Not green</button><p id="gw" style="margin:14px 0" aria-live="polite"></p><button class="btn o" id="gn" hidden>Next</button></div></section>
+
+<section id="quiz"><p class="k">Quiz</p><h2>Check what you learned</h2><div class="card" id="qz"></div></section>
+
+<section><p class="k">The bigger picture</p><h2>Four UN goals it supports</h2><div class="row">
+<div class="card rv l"><div class="num">6</div><b>Clean water</b><p>Safer processes mean fewer pollutants reach rivers and groundwater.</p></div><div class="card rv z"><div class="num">9</div><b>Innovation</b><p>New catalysts and cleaner methods make industry more efficient.</p></div><div class="card rv z"><div class="num">12</div><b>Responsible production</b><p>Less waste and renewable feedstocks keep materials in use.</p></div><div class="card rv r"><div class="num">13</div><b>Climate action</b><p>Lower energy use and cleaner feedstocks reduce emissions.</p></div></div></section>
+<section id="glossary"><p class="k">Glossary</p><h2>Key terms in plain words</h2>
+<div class="card"><details><summary>Atom economy</summary><p>The share of the reactants’ mass that ends up in the desired product.</p></details><details><summary>E-factor</summary><p>Kilograms of waste made for every kilogram of product. Lower is greener.</p></details><details><summary>Catalyst</summary><p>A substance that speeds up a reaction without being used up, so it can work again and again.</p></details><details><summary>Feedstock</summary><p>The raw material a chemical process starts from, such as oil or plant sugars.</p></details><details><summary>Solvent</summary><p>A liquid that dissolves other substances so a reaction or cleaning step can happen.</p></details><details><summary>Supercritical fluid</summary><p>A substance above its critical temperature and pressure, with properties between a gas and a liquid.</p></details><details><summary>By-product</summary><p>A substance formed alongside the one you want. If it is not reused, it becomes waste.</p></details><details><summary>Biodegradable</summary><p>Able to be broken down by living organisms. How fast, and where, depends on the material and the conditions.</p></details></div></section>
+<section id="act"><p class="k">What you can do</p><h2>Green chemistry starts with questions</h2><div class="row"><div class="card rv l"><div class="num">1</div><b>Ask what it is made from</b><p>Look for products with clear ingredients and fewer hazardous substances.</p></div><div class="card rv z"><div class="num">2</div><b>Prefer safer alternatives</b><p>Choose water-based or plant-based options when they do the job well.</p></div><div class="card rv z"><div class="num">3</div><b>Reuse and dispose properly</b><p>Even compostable plastics like PLA need the right collection to break down.</p></div><div class="card rv r"><div class="num">4</div><b>Share what you learn</b><p>Explain atom economy and the 12 principles to friends and classmates.</p></div></div>
+<div class="card rv" style="margin-top:20px;text-align:center"><h3>The takeaway</h3><p style="max-width:560px;margin:0 auto 1em">Prevent waste, measure it, choose safer chemistry, and design products to come back to nature safely.</p><a class="btn" href="#top">Back to the top ↑</a></div></section>
+<section style="padding-top:0"><p class="k">Sources</p><p style="color:var(--mut);font-size:.9rem">Anastas, P. T. and Warner, J. C., <i>Green Chemistry: Theory and Practice</i> (Oxford University Press, 1998). US EPA Green Chemistry program. ACS Green Chemistry Institute. United Nations Sustainable Development Goals.</p></section>
+<footer>Project by: Tanish Gadiya. Applied Chemistry, MMCOE Pune.<br>Principles credited to Paul Anastas and John Warner (1998).</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=document.documentElement;
+// hero words
+$("#h1").innerHTML=$("#h1").textContent.split(" ").map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(" ");
+// hero molecule canvas
+(function(){const c=$("#cv"),x=c.getContext("2d");let W,H,P=[],m={x:-1e3,y:-1e3},vis=true;
+function rs(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;P=Array.from({length:Math.min(55,W/22|0)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5,r:2+Math.random()*4}))}
+rs();addEventListener("resize",rs);c.parentElement.addEventListener("pointermove",e=>{const b=c.getBoundingClientRect();m.x=e.clientX-b.left;m.y=e.clientY-b.top});
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);
+function f(){if(vis){const s=getComputedStyle(R),a=s.getPropertyValue("--acc").trim()||"#2a8";x.clearRect(0,0,W,H);x.fillStyle=x.strokeStyle=a;
+for(const p of P){const dx=m.x-p.x,dy=m.y-p.y,d=Math.hypot(dx,dy);if(d<140){p.vx+=dx/d*.02;p.vy+=dy/d*.02}p.vx*=.995;p.vy*=.995;p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;x.globalAlpha=.5;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}
+for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);if(d<110){x.globalAlpha=(1-d/110)*.35;x.beginPath();x.moveTo(P[i].x,P[i].y);x.lineTo(P[j].x,P[j].y);x.stroke()}}}
+requestAnimationFrame(f)}
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)f()})();
+// principles
+const P=[["Pr","Prevention","Don’t make the waste in the first place, because that is cheaper and safer than treating it.","Redesigning a process so a by-product never forms removes the cost of handling it."],["Ae","Atom economy","Count the atoms: the more reactant atoms that end up in the product, the less is wasted.","Ethene + H₂ → ethane keeps 100% of its atoms."],["Hs","Less hazardous synthesis","Choose routes that neither use nor create substances that are toxic to people or the environment.","Swapping a toxic reagent for a benign one makes the whole plant safer."],["Sc","Safer chemicals","Design the product so it still does its job but does as little harm as possible.","A product can keep its function while its toxicity is designed down."],["Ss","Safer solvents","Solvents make up much of the mass in many processes, so avoid them or pick harmless ones.","Water, supercritical CO₂ and plant-based ethanol."],["Ee","Energy efficiency","Reactions at room temperature and pressure need less heating, cooling and compression.","A good catalyst can let a reaction run at a lower temperature."],["Rf","Renewable feedstocks","Start from plants and other renewable materials instead of oil, where practical.","PLA is made from fermented plant sugars."],["Rd","Fewer derivatives","Every extra blocking or protecting step adds reagents and waste.","Selective catalysts can avoid the extra steps."],["Ca","Catalysis","A catalyst works again and again, while a reagent is used up once.","Catalysts help shorten routes and cut waste, as in the BHC ibuprofen process."],["De","Design for degradation","Products should break down into harmless pieces after use instead of lingering.","Compostable plastics, if they reach the right facilities."],["Rt","Real-time analysis","Measure while the reaction runs so problems are caught before pollution forms.","In-line sensors let operators adjust conditions during a batch."],["Is","Inherently safer chemistry","Choose substances and forms that make accidents, fires and releases unlikely.","Using a dilute or solid form instead of a volatile one."]];
+function sel(i){$$(".tile").forEach((t,j)=>t.classList.toggle("on",i===j));$("#det").style.animation="none";void $("#det").offsetWidth;$("#det").style.animation="";$("#det").innerHTML=`<h3>${i+1}. ${P[i][1]}</h3><p>${P[i][2]}</p><div class="ex"><b>Example:</b> ${P[i][3]}</div>`}
+$("#grid").innerHTML=P.map((p,i)=>`<button class="tile rv z" style="transition-delay:${i*50}ms" data-i="${i}"><small>${i+1}</small><b>${p[0]}</b><span>${p[1]}</span></button>`).join("");
+$("#grid").onclick=e=>{const t=e.target.closest(".tile");if(t)sel(+t.dataset.i)};sel(0);
+// atom economy stage
+const PR=[[30.07,30.07],[88.11,106.12]];let ds=[];
+for(let i=0;i<20;i++){const d=document.createElement("i");d.style.setProperty("--d",i*45+"ms");$("#st").appendChild(d);ds.push(d)}
+function place(run,v){const n=Math.round(v/5);let g=0,w=0;ds.forEach((d,i)=>{let l,t;if(!run){l=(i%5)*22;t=(i/5|0)*22+60}else if(i<n){l=190+(g%5)*22;t=(g/5|0)*22;g++}else{l=190+(w%5)*22;t=120+(w/5|0)*22;w++}d.style.left=l+"px";d.style.top=t+"px";d.className=run?(i<n?"g":"x"):""})}
+function pct(){const p=+$("#ap").value,r=+$("#ar").value;return r>0?Math.min(100,p/r*100):0}
+function ae(){const v=pct();$("#ae").textContent=v.toFixed(0)+"%";place(true,v)}
+function rp(){place(false,0);setTimeout(ae,350)}
+$("#pre").onchange=e=>{const v=+e.target.value;if(v<2){$("#ap").value=PR[v][0];$("#ar").value=PR[v][1]}ae()};
+$("#ap").oninput=$("#ar").oninput=()=>{$("#pre").value=2;ae()};$("#rp").onclick=rp;
+$("#ap").value=PR[0][0];$("#ar").value=PR[0][1];place(false,0);$("#ae").textContent="100%";
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){ae();o.disconnect()}},{threshold:.4}).observe($("#st"));
+function ef(){const w=+$("#ew").value,p=+$("#ep").value,v=p>0?w/p:0;$("#ef").textContent=+v.toFixed(1);$("#em").style.width=Math.min(100,v)+"%";$("#ev").textContent=v<=5?"Very lean. Commonly cited for bulk chemicals (roughly 1 to 5).":v<=50?"Typical of fine chemicals (roughly 5 to 50). Plenty of room to improve.":"Heavy waste. Commonly cited for pharma-style syntheses, which is why they are a target for green redesign."}
+$("#ew").oninput=$("#ep").oninput=ef;$$(".chip[data-w]").forEach(c=>c.onclick=()=>{$("#ep").value=1;$("#ew").value=c.dataset.w;ef()});ef();
+// cases
+const T=[()=>`<h3>Ibuprofen made in 3 steps</h3><p>The older route took 6 steps with an atom economy of about 40%. The BHC process uses 3 steps and reaches about 77%, close to 99% when the acetic acid by-product is recovered and reused. It won a US Presidential Green Chemistry Challenge Award in 1997.</p><b>Older 6-step route</b><div class="track"><div class="bar" style="width:40%;background:var(--acc2)">40%</div></div><b>BHC 3-step process</b><div class="track"><div class="bar" style="width:77%;animation-delay:.5s">77%</div></div><b>BHC with acetic acid reused</b><div class="track"><div class="bar" style="width:99%;animation-delay:1s">about 99%</div></div>`,
+()=>`<h3>Supercritical CO₂ as a solvent</h3><p><span class="pulse"></span> &nbsp;Above <b>31 °C and 74 bar</b>, carbon dioxide becomes a supercritical fluid that dissolves many substances. It is used to decaffeinate coffee and tea, and it replaces harmful solvents because it simply evaporates and leaves no residue.</p>`,
+()=>`<h3>Plastic from plants</h3><p>Polylactic acid (PLA) is made from plant sugars. It saves fossil resources, but it composts only in industrial facilities, so it must still be collected and managed properly.</p><div class="chain"><span style="--i:0">Plant sugars</span><em style="--i:1">→</em><span style="--i:2">Lactic acid</span><em style="--i:3">→</em><span style="--i:4">PLA</span><em style="--i:5">→</em><span style="--i:6">Industrial compost</span></div>`];
+function tab(i){$$(".tabs .chip").forEach((c,j)=>c.classList.toggle("on",i===j));$("#tp").innerHTML=T[i]()}
+$$(".tabs .chip").forEach(c=>c.onclick=()=>tab(+c.dataset.t));tab(0);
+const F=["The 12 Principles of Green Chemistry were published in 1998 by Paul Anastas and John Warner.","Supercritical CO₂ decaffeinates coffee and tea and leaves no solvent residue.","PLA is made from plant sugars, but it needs industrial composting to break down.","The BHC ibuprofen process cut the route from 6 steps to 3."];let fi=0;
+$("#fact").textContent=F[0];$("#nf").onclick=()=>{fi=(fi+1)%F.length;$("#fact").textContent=F[fi]};
+// game
+const G=[["Water",1,"Non-toxic, non-flammable and cheap, so it is the greenest solvent."],["Benzene",0,"A known carcinogen, so it is replaced wherever possible."],["Supercritical CO₂",1,"It evaporates and leaves no residue, and it is used to decaffeinate coffee."],["Dichloromethane",0,"A volatile chlorinated solvent with health and environmental concerns."],["Ethanol from plants",1,"Made from renewable feedstock and far less toxic than most organic solvents."],["Hexane",0,"Flammable and neurotoxic, and it comes from petroleum."]];
+let gi=0,gs=0,done=false;
+function gl(){$("#gp").style.width=gi/G.length*100+"%";if(gi>=G.length){$("#gq").textContent="Finished!";$("#gs").textContent=`You scored ${gs} out of ${G.length}.`;$("#gw").textContent="";$("#gn").textContent="Play again";$("#gn").hidden=false;$$("[data-a]").forEach(b=>b.hidden=true);return}
+done=false;$("#gq").textContent=G[gi][0];$("#gs").textContent=`Question ${gi+1} of ${G.length}. Score: ${gs}`;$("#gw").textContent="";$("#gn").hidden=true;$$("[data-a]").forEach(b=>b.hidden=false)}
+$$("[data-a]").forEach(b=>b.onclick=()=>{if(done)return;done=true;const ok=+b.dataset.a===G[gi][1];if(ok)gs++;$("#gw").textContent=(ok?"Correct. ":"Not quite. ")+G[gi][2];$("#gn").textContent="Next";$("#gn").hidden=false});
+$("#gn").onclick=()=>{if(gi>=G.length){gi=0;gs=0}else gi++;gl()};gl();
+// quiz
+const Q=[["Who set out the 12 principles in 1998?",["Paul Anastas and John Warner","Marie Curie","Fritz Haber"],0],["Atom economy measures…",["how much reactant mass ends up in the product","how fast a reaction runs","how much heat is released"],0],["A lower E-factor means…",["less waste per kg of product","more waste per kg of product","a faster reaction"],0],["Supercritical CO₂ is used to…",["decaffeinate coffee and tea","make PLA plastic","synthesise ibuprofen"],0]];
+let qi=0,qs=0;
+function ql(){const b=$("#qz");if(qi>=Q.length){b.innerHTML=`<div class="pg"><div style="width:100%"></div></div><h3>Score: ${qs} out of ${Q.length}</h3><button class="btn" id="qr">Try again</button>`;$("#qr").onclick=()=>{qi=0;qs=0;ql()};return}
+const q=Q[qi];b.innerHTML=`<div class="pg"><div style="width:${qi/Q.length*100}%"></div></div><h3>${q[0]}</h3>`+q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("");
+b.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{const ok=+o.dataset.i===q[2];if(ok)qs++;b.querySelectorAll(".opt").forEach((x,i)=>{x.disabled=true;if(i===q[2])x.classList.add("ok")});if(!ok)o.classList.add("no");setTimeout(()=>{qi++;ql()},1200)})}
+ql();
+const C=[["Waste","Treated or cleaned up after it forms"],["Solvents","Often hazardous and used in large amounts"],["Route","Long, with many by-products"],["Raw materials","Mostly fossil-based"],["Reagents","Used up once"]],D=[["Waste","Designed out before it forms"],["Solvents","Water, supercritical CO₂ or plant-based options"],["Route","Short, with high atom economy"],["Raw materials","Renewable where practical"],["Reagents","Catalysts that work again and again"]];
+function cm(i){$$("[data-c]").forEach((c,j)=>c.classList.toggle("on",i===j));$("#cmp").innerHTML=(i?D:C).map((r,k)=>`<li style="--i:${k}"><b>${r[0]}:</b> ${r[1]}</li>`).join("")}
+$$("[data-c]").forEach(c=>c.onclick=()=>cm(+c.dataset.c));cm(0);
+// theme, progress, glow, reveal, count-up
+try{const t=localStorage.getItem("th");if(t)R.dataset.theme=t}catch(e){}
+$("#th").onclick=()=>{const d=R.dataset.theme?R.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;R.dataset.theme=d?"light":"dark";try{localStorage.setItem("th",R.dataset.theme)}catch(e){}};
+addEventListener("scroll",()=>{const h=R.scrollHeight-innerHeight;$("#bar").style.width=(h>0?scrollY/h*100:0)+"%"},{passive:true});
+addEventListener("pointermove",e=>{R.style.setProperty("--mx",e.clientX+"px");R.style.setProperty("--my",e.clientY+"px")},{passive:true});
+function cu(e){const to=+e.dataset.to,s=e.dataset.s||"",t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1400);e.textContent=Math.round(to*(1-Math.pow(1-k,3)))+s;if(k<1)requestAnimationFrame(f)})(t0)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");if(e.target.dataset.to)cu(e.target);io.unobserve(e.target)}}),{threshold:.15});
+$$(".rv,.tl,[data-to]").forEach(e=>io.observe(e));
+</script></body></html>
